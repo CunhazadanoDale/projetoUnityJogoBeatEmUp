@@ -6,6 +6,7 @@ public class EnemyKnockback : MonoBehaviour
 {
     [SerializeField] private float knockbackDistance = 1.5f;
     [SerializeField] private float knockbackDuration = 0.15f;
+    [SerializeField] private float impactDelay = 0.05f;
 
     private bool isBeingKnockedBack = false;
 
@@ -32,6 +33,8 @@ public class EnemyKnockback : MonoBehaviour
     private IEnumerator KnockbackRoutine(Vector3 direction)
     {
         isBeingKnockedBack = true;
+
+        yield return new WaitForSeconds(impactDelay);
 
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = startPosition + direction * knockbackDistance;
