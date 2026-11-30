@@ -5,9 +5,13 @@ public class PlayerCombat : MonoBehaviour
 {
 
     [SerializeField] AttackHitBoxArea attackHitBoxArea;
+    [SerializeField] Transform visualBody;
     private PlayerInputActions inputActions;
+    private bool isAttacking = false;
     public float attackDuration = 0.2f;
     public float attackDamage = 10f;
+
+    private Vector3 originalPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,6 +19,8 @@ public class PlayerCombat : MonoBehaviour
 
         inputActions = new PlayerInputActions();
         inputActions.Player.Enable();
+
+        originalPosition = visualBody.localPosition;
     }
 
     // Update is called once per frame
@@ -33,10 +39,37 @@ public class PlayerCombat : MonoBehaviour
 
     private IEnumerator AttackDuration()
     {
+        isAttacking = true;
+
+        yield return StartCoroutine(MoveVisual(originalPosition - new Vector3(0, 0, 0.1f), 0.08f));
+        yield return StartCoroutine(MoveVisual(originalPosition + new Vector3(0, 0, 0.3f), 0.05f));
+
         attackHitBoxArea.BeginAttack();
         attackHitBoxArea.SetDamage(attackDamage);
         attackHitBoxArea.EnableObject();
+
         yield return new WaitForSeconds(attackDuration);
+
         attackHitBoxArea.DisableObject();
+
+        yield return StartCoroutine(MoveVisual(originalPosition, 0.12f));
+
+        isAttacking = false;
+    }
+
+    private IEnumerator MoveVisual(Vector3 targetPosition, float duration) {
+        Vector3 startPosition = visualBody.localPosition;
+        float elapsedTime = 0f;
+
+        while(elapsedTime < duration) {
+            elapsedTime += Time.deltaTime;
+
+            float t = elapsedTime / duration;
+            visualBody.localPosition = Vector3.Lerp(startPosition, targetPosition, t);
+
+            yield return null;
+        }
+
+        visualBody.localPosition = targetPosition;
     }
 }
