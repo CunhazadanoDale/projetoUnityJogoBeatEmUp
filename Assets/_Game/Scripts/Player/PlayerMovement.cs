@@ -7,6 +7,9 @@ public class PlayerMovement : MonoBehaviour
     private PlayerInputActions playerInputActions;
     private CharacterController characterController;
 
+    private Vector3 lastMoveDirection = Vector3.forward;
+    public Vector3 LastMoveDirection => lastMoveDirection;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,9 +26,15 @@ public class PlayerMovement : MonoBehaviour
 
 
     private void MovePlayer()
+{
+    moveInput = playerInputActions.Player.Move.ReadValue<Vector2>();
+    Vector3 move = new Vector3(moveInput.x, 0f, moveInput.y);
+
+    if (move.sqrMagnitude > 0.01f)
     {
-        moveInput = playerInputActions.Player.Move.ReadValue<Vector2>();
-       Vector3 move = new Vector3(moveInput.x, 0f, moveInput.y);
-        characterController.Move(move * moveSpeed * Time.deltaTime);
+        lastMoveDirection = move.normalized;
     }
+
+    characterController.Move(move * moveSpeed * Time.deltaTime);
+}
 }
