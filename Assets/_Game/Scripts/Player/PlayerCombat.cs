@@ -46,6 +46,7 @@ public class PlayerCombat : MonoBehaviour
 
         Vector3 attackDirection = playerMovement.LastMoveDirection;
         Vector3 localDirection = transform.InverseTransformDirection(attackDirection);
+        attackHitBoxArea.SetAttackDirection(localDirection);
 
         yield return StartCoroutine(
             MoveVisual(originalPosition - localDirection * 0.1f, 0.08f)

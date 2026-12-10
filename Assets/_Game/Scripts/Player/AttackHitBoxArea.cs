@@ -7,10 +7,12 @@ public class AttackHitBoxArea : MonoBehaviour
     Collider hitboxCollider;
     public float damage = 10f;
     private HashSet<EnemyHealth> enemiesHits = new HashSet<EnemyHealth>();
+    private Vector3 originalPosition;
 
     public void Start()
     {
         hitboxCollider = GetComponent<Collider>();
+        originalPosition = transform.localPosition;
         hitboxCollider.enabled = false;
     }
 
@@ -24,6 +26,11 @@ public class AttackHitBoxArea : MonoBehaviour
         Attack(other);
 
         Debug.Log("Algo entrou na hitbox: " + other.gameObject.name);
+    }
+
+    public void SetAttackDirection(Vector3 direction)
+    {
+        transform.localPosition = originalPosition + direction * 0.5f;
     }
 
     public void BeginAttack()
