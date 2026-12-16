@@ -42,8 +42,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void RotatePlayer()
     {
-        Quartenion targetRotation = Quaternion.LookRotation(lastMoveDirection);
+        Quaternion targetRotation = Quaternion.LookRotation(lastMoveDirection);
 
-        transform.rotation = Quarternion.Slerp(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
     }
 }
